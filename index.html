@@ -9,7 +9,7 @@
         :root {
             --bg-color: #fdfaf5;
             --dark: #2d3436;
-            --accent: #e67e22; /* Turuncu/Bakır tonu */
+            --accent: #e67e22;
             --text: #444;
         }
 
@@ -21,7 +21,6 @@
             scroll-behavior: smooth;
         }
 
-        /* Navigasyon ve Menü Linkleri */
         nav {
             display: flex;
             justify-content: space-between;
@@ -35,52 +34,62 @@
         }
 
         .logo { font-family: 'Pacifico', cursive; font-size: 24px; color: var(--accent); }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--dark);
-            font-weight: 600;
-            margin-left: 20px;
-            font-size: 0.9rem;
-            transition: 0.3s;
-        }
-
+        .nav-links a { text-decoration: none; color: var(--dark); font-weight: 600; margin-left: 20px; transition: 0.3s; }
         .nav-links a:hover { color: var(--accent); }
 
-        /* Kategori Başlıkları */
-        .category-title {
+        /* Kategori Görsel Alanları */
+        .category-header {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
             text-align: center;
-            padding: 60px 0 20px;
-            font-family: 'Pacifico', cursive;
-            font-size: 2.5rem;
-            color: var(--accent);
-            background: #fffafa;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Paralaks efekti verir */
+            position: relative;
         }
 
-        /* Menü Grid Yapısı */
+        .category-header::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5); /* Resmin üzerine hafif siyahlık ekler */
+        }
+
+        .category-header h2 {
+            font-family: 'Pacifico', cursive;
+            font-size: 3rem;
+            position: relative;
+            z-index: 1;
+            margin: 0;
+        }
+
+        /* Bölüm Görselleri */
+        #header-icecekler { background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1500'); }
+        #header-yemekler { background-image: url('https://images.unsplash.com/photo-1473093226795-af9932fe5856?q=80&w=1500'); }
+        #header-tatlilar { background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=1500'); }
+
         .menu-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 25px;
-            padding: 20px 8% 60px;
+            padding: 40px 8% 60px;
         }
 
         .item-card {
             background: white;
             border-radius: 15px;
-            padding: 20px;
+            padding: 25px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
             text-align: center;
-            border: 1px solid #eee;
             transition: 0.3s;
-            cursor: pointer;
         }
 
-        .item-card:hover { transform: scale(1.03); border-color: var(--accent); }
+        .item-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        .price { color: var(--accent); font-weight: bold; font-size: 1.2rem; display: block; margin-top: 10px; }
 
-        .price { color: var(--accent); font-weight: bold; font-size: 1.1rem; display: block; margin-top: 10px; }
-
-        /* WhatsApp Butonu */
         .btn {
             background: var(--accent);
             color: white;
@@ -89,7 +98,6 @@
             border-radius: 50px;
             font-weight: bold;
             display: inline-block;
-            margin-top: 20px;
         }
 
         footer { text-align: center; padding: 40px; background: var(--dark); color: white; }
@@ -106,60 +114,32 @@
         </div>
     </nav>
 
-    <!-- İçecekler Bölümü -->
-    <h2 class="category-title" id="icecekler">Sıcak & Soğuk İçecekler</h2>
+    <!-- İçecekler -->
+    <div id="header-icecekler" class="category-header"><h2 id="icecekler">İçecekler</h2></div>
     <div class="menu-grid">
-        <div class="item-card">
-            <h3>Latte Art</h3>
-            <p>Özel harman çekirdekler ve ipeksi süt.</p>
-            <span class="price">110 TL</span>
-        </div>
-        <div class="item-card">
-            <h3>Berry Hibiscus</h3>
-            <p>Taze orman meyveleriyle serinletici lezzet.</p>
-            <span class="price">125 TL</span>
-        </div>
+        <div class="item-card"><h3>Latte Art</h3><p>İpeksi süt köpüğü.</p><span class="price">110 TL</span></div>
+        <div class="item-card"><h3>Cold Brew</h3><p>12 saat demlenmiş.</p><span class="price">120 TL</span></div>
     </div>
 
-    <!-- Yemekler Bölümü -->
-    <h2 class="category-title" id="yemekler">Doyurucu Yemekler</h2>
+    <!-- Yemekler -->
+    <div id="header-yemekler" class="category-header"><h2 id="yemekler">Yemekler</h2></div>
     <div class="menu-grid">
-        <div class="item-card">
-            <h3>Avokadolu Poşe Yumurta</h3>
-            <p>Ekşi mayalı ekmek üzerinde taze avokado.</p>
-            <span class="price">210 TL</span>
-        </div>
-        <div class="item-card">
-            <h3>Pesto Soslu Makarna</h3>
-            <p>Ev yapımı pesto sos ve parmesan peyniri.</p>
-            <span class="price">245 TL</span>
-        </div>
+        <div class="item-card"><h3>Özel Burger</h3><p>Karamelize soğanlı.</p><span class="price">280 TL</span></div>
+        <div class="item-card"><h3>Fit Salata</h3><p>Kinoa ve taze sebze.</p><span class="price">190 TL</span></div>
     </div>
 
-    <!-- Tatlılar Bölümü -->
-    <h2 class="category-title" id="tatlilar">Tatlı Kaçamaklar</h2>
+    <!-- Tatlılar -->
+    <div id="header-tatlilar" class="category-header"><h2 id="tatlilar">Tatlılar</h2></div>
     <div class="menu-grid">
-        <div class="item-card">
-            <h3>San Sebastian Cheesecake</h3>
-            <p>Akışkan kıvamlı, yanık dış yüzey.</p>
-            <span class="price">160 TL</span>
-        </div>
-        <div class="item-card">
-            <h3>Belçika Çikolatalı Brownie</h3>
-            <p>Sıcak servis edilir, yanında dondurma ile.</p>
-            <span class="price">140 TL</span>
-        </div>
+        <div class="item-card"><h3>Cheesecake</h3><p>Frambuaz soslu.</p><span class="price">160 TL</span></div>
+        <div class="item-card"><h3>Magnolia</h3><p>Mevsim meyveleriyle.</p><span class="price">130 TL</span></div>
     </div>
 
-    <section style="text-align: center; padding: 60px 20px; background: #eee;">
-        <h2>Rezervasyon & Sipariş</h2>
-        <p>Buca ve Çiğli bölgesine özel paket servisimiz mevcuttur.</p>
-        <a href="https://wa.me/905000000000?text=Merhaba, menu hakkinda bilgi almak istiyorum." class="btn">WhatsApp Destek Hattı</a>
+    <section style="text-align: center; padding: 60px 20px; background: white;">
+        <a href="https://wa.me/905000000000" class="btn">WhatsApp'tan Sipariş Ver</a>
     </section>
 
-    <footer>
-        <p>&copy; 2026 The Coffee House | İzmir</p>
-    </footer>
+    <footer><p>&copy; 2026 The Coffee House | İzmir</p></footer>
 
 </body>
 </html>
