@@ -3,188 +3,189 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yılmaz Hukuk & Danışmanlık | Profesyonel Hukuki Çözümler</title>
+    <title>The Coffee House | Şehrin En İyi Kahvesi & Atıştırmalıkları</title>
     <!-- Modern Yazı Tipleri -->
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #1a237e; /* Ağırbaşlı Lacivert */
-            --accent: #c5a059;  /* Prestijli Gold */
-            --text: #333;
-            --light: #f4f4f4;
+            --bg-color: #fdfaf5; /* Krem/Kağıt rengi */
+            --dark: #2d3436;     /* Füme */
+            --accent: #e67e22;   /* Sıcak Bakır/Turuncu */
+            --text: #444;
         }
 
         body {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Montserrat', sans-serif;
             margin: 0;
-            line-height: 1.6;
+            background-color: var(--bg-color);
             color: var(--text);
             scroll-behavior: smooth;
         }
 
         /* Navigasyon */
-        header {
-            background: var(--primary);
-            color: white;
-            padding: 20px 5%;
+        nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            padding: 20px 8%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             position: sticky;
             top: 0;
             z-index: 1000;
         }
 
-        h1 {
-            font-family: 'Playfair Display', serif;
-            margin: 0;
-            font-size: 1.5rem;
-            letter-spacing: 2px;
+        .logo {
+            font-family: 'Pacifico', cursive;
+            font-size: 28px;
+            color: var(--accent);
         }
 
-        /* Ana Görsel Alanı (Hero) */
+        /* Hero Alanı */
         .hero {
-            padding: 120px 5%;
-            text-align: center;
-            /* Aşağıdaki URL kısmına Unsplash'ten bulduğun bir görselin linkini koyabilirsin */
-            background: linear-gradient(rgba(26, 35, 126, 0.8), rgba(26, 35, 126, 0.8)), 
-                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=2000') center/cover;
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1350&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
             color: white;
-            border-bottom: 5px solid var(--accent);
+            text-align: center;
+            padding: 0 20px;
         }
 
         .hero h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            margin-bottom: 20px;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
         }
 
-        /* Butonlar */
+        /* Menü Bölümü */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 30px;
+            font-size: 2.5rem;
+            color: var(--dark);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            padding: 0 8% 60px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            text-align: center;
+            padding-bottom: 20px;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .price {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Rezervasyon Butonu */
         .btn {
             background: var(--accent);
             color: white;
-            padding: 15px 30px;
+            padding: 15px 35px;
             text-decoration: none;
-            border-radius: 5px;
-            font-weight: 600;
+            border-radius: 50px;
+            font-weight: bold;
             transition: 0.3s;
             display: inline-block;
             border: none;
+            cursor: pointer;
         }
 
         .btn:hover {
-            background: #b38f4d;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            background: #d35400;
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.4);
         }
 
-        /* Hizmetler Bölümü */
-        .section-title {
-            text-align: center;
-            padding-top: 50px;
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            color: var(--primary);
-        }
-
-        .services {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            padding: 50px 5%;
-        }
-
-        .service-card {
-            background: white;
-            border: 1px solid #ddd;
-            padding: 30px;
-            text-align: center;
-            transition: 0.3s;
-            cursor: pointer;
-            border-bottom: 3px solid transparent;
-        }
-
-        .service-card:hover {
-            border-color: var(--accent);
-            border-bottom: 3px solid var(--accent);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            transform: translateY(-5px);
-        }
-
-        .service-card h3 {
-            color: var(--primary);
-            margin-bottom: 15px;
-        }
-
-        /* İletişim Bölümü */
-        .contact {
-            background: var(--light);
-            padding: 50px 5%;
+        .cta-section {
+            background: var(--dark);
+            color: white;
+            padding: 80px 20px;
             text-align: center;
         }
 
         footer {
-            background: #111;
-            color: #ccc;
             text-align: center;
-            padding: 20px;
+            padding: 30px;
+            background: #eee;
             font-size: 0.9rem;
         }
 
-        /* Mobil Uyumluluk */
         @media (max-width: 768px) {
-            .hero h2 { font-size: 2rem; }
+            .hero h2 { font-size: 2.2rem; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>YILMAZ HUKUK</h1>
-        <div class="nav-links">
-            <a href="tel:+905000000000" style="color:white; text-decoration:none; font-weight:bold;">📞 Hemen Ara</a>
-        </div>
-    </header>
+    <nav>
+        <div class="logo">The Coffee House</div>
+        <div><a href="#menu" style="text-decoration: none; color: var(--dark); font-weight: bold;">Menü</a></div>
+    </nav>
 
     <section class="hero">
-        <h2>Haklarınız Bizimle Güvende</h2>
-        <p>Deneyimli kadromuzla hukuki süreçlerinizde şeffaf ve sonuç odaklı danışmanlık.</p><br>
-        <!-- WhatsApp Yönlendirmesi -->
-        <a href="https://wa.me/905000000000?text=Merhaba,%20hukuki%20danışmanlık%20için%20bilgi%20almak%20istiyorum." 
-           class="btn" target="_blank">
-           WhatsApp'tan Ön Görüşme Başlat
-        </a>
+        <h2>Güne Taze Bir Başlangıç</h2>
+        <p>Özenle seçilmiş çekirdekler, usta ellerde hayat buluyor.</p><br>
+        <a href="#rezervasyon" class="btn">Masayı Ayırt</a>
     </section>
 
-    <h2 class="section-title">Uzmanlık Alanlarımız</h2>
-    <div class="services">
-        <div class="service-card" onclick="location.href='https://wa.me/905000000000?text=Aile%20Hukuku%20hakkında%20bilgi%20almak%20istiyorum.'">
-            <h3>Aile Hukuku</h3>
-            <p>Boşanma, velayet ve nafaka davalarında yanınızdayız. Hassas süreçleri profesyonellikle yönetiyoruz.</p>
-            <span style="color: var(--accent); font-weight: bold;">Bilgi Al →</span>
+    <h2 class="section-title" id="menu">Öne Çıkan Lezzetler</h2>
+    <div class="menu-grid">
+        <div class="menu-item">
+            <img src="https://images.unsplash.com/photo-1541167760496-162955ed8a9f?q=80&w=1000" alt="Espresso">
+            <h3>İmza Espresso</h3>
+            <p>Yoğun ve karakteristik aroma.</p>
+            <p class="price">85 TL</p>
         </div>
-
-        <div class="service-card" onclick="location.href='https://wa.me/905000000000?text=Ceza%20Hukuku%20hakkında%20bilgi%20almak%20istiyorum.'">
-            <h3>Ceza Hukuku</h3>
-            <p>Soruşturma ve kovuşturma aşamalarında etkin savunma ve stratejik danışmanlık hizmeti sunuyoruz.</p>
-            <span style="color: var(--accent); font-weight: bold;">Bilgi Al →</span>
+        <div class="menu-item">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1000" alt="Latte">
+            <h3>Kadifemsi Latte</h3>
+            <p>İpeksi süt köpüğü ile yumuşak içim.</p>
+            <p class="price">110 TL</p>
         </div>
-
-        <div class="service-card" onclick="location.href='https://wa.me/905000000000?text=Gayrimenkul%20Hukuku%20hakkında%20bilgi%20almak%20istiyorum.'">
-            <h3>Gayrimenkul Hukuku</h3>
-            <p>Tapu iptal, tescil ve kira uyuşmazlıklarında mülkiyet haklarınızı en üst seviyede koruyoruz.</p>
-            <span style="color: var(--accent); font-weight: bold;">Bilgi Al →</span>
+        <div class="menu-item">
+            <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=1000" alt="Donut">
+            <h3>Ev Yapımı Donut</h3>
+            <p>Günlük taze, farklı sos seçenekleriyle.</p>
+            <p class="price">95 TL</p>
         </div>
     </div>
 
-    <section class="contact" id="iletisim">
-        <h3>Bize Ulaşın</h3>
-        <p>İzmir Bölgesi Kurumsal Danışmanlık Hattı</p>
-        <p>📍 Çiğli, İzmir | 📧 info@yilmazhukuk.com</p>
+    <section class="cta-section" id="rezervasyon">
+        <h2>Hemen Yerini Ayırt</h2>
+        <p>Özel etkinlikler veya keyifli bir akşam için bizimle WhatsApp üzerinden iletişime geçin.</p><br>
+        <!-- WhatsApp Entegrasyonu -->
+        <a href="https://wa.me/905000000000?text=Merhaba,%202%20kişilik%20rezervasyon%20yaptırmak%20istiyorum." 
+           class="btn" target="_blank">
+           WhatsApp ile Rezervasyon Yap
+        </a>
     </section>
 
     <footer>
-        &copy; 2026 Yılmaz Hukuk & Danışmanlık. Tüm Hakları Saklıdır.
+        &copy; 2026 The Coffee House. İzmir'in Kalbinde.
     </footer>
 
 </body>
